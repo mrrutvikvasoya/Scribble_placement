@@ -1,0 +1,36 @@
+# Experiment configuration for the whole pipeline.
+# Override any field from the command line (see `python train.py --help`).
+
+dataset: acdc                 # acdc | mscmr  (only used for the run name / tag)
+dataDir: data/h5              # data/h5 for ACDC, data/h5_mscmr for MSCMR
+resultsDir: results       # where per-run metrics are written
+numClasses: 4                 # 0=background, 1=RV, 2=MYO, 3=LV
+seed: 0
+
+model:
+  features: [64, 128, 256, 512]
+  dropout: 0.0                # plain U-Net; >0 only acts as a regulariser
+
+training:
+  epochs: 60
+  batchSize: 16
+  learningRate: 0.001
+  device: cuda                # falls back to cpu automatically if no GPU
+  numWorkers: 4
+  earlyStopPatience: 30
+  augment: true               # HFlip + rotation + scale + brightness/contrast/gamma
+                              # (training only). Set false to disable all augmentation.
+
+placement:
+  budget: 25                  # max stroke length in pixels (annotation budget)
+  topFraction: 0.30           # entropy_guided: stroke drawn in the top 30% entropy region
+
+loop:
+  rounds: 3                   # entropy_guided only: 1 centerline warm-up + (rounds-1) guided retrains
+
+scribble:
+  backgroundMargin: 3         # background pixels must be >= this many px from any foreground
+  backgroundMaxPixels: 400    # cap on scattered background pixels per slice
+
+noise:
+  severity: 0.0               # annotator-noise knob in [0, 1]; 0 = clean strokes

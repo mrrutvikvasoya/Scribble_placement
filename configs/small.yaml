@@ -1,0 +1,37 @@
+# Small/fast U-Net config — only for QA visualization of entropy-guided placement
+# (NOT for the real experiments; use configs/acdc.yaml for those).
+# Half-width features + fewer epochs so it trains quickly and stays light on a
+# shared GPU. The entropy map it produces is enough to verify scribble placement.
+
+dataset: acdc
+dataDir: data/h5
+resultsDir: results_viz       # kept separate from the real results/ folder
+numClasses: 4
+seed: 0
+
+model:
+  features: [32, 64, 128, 256]   # half of the full [64,128,256,512]
+  dropout: 0.0
+
+training:
+  epochs: 20
+  batchSize: 16
+  learningRate: 0.001
+  device: cuda
+  numWorkers: 4
+  earlyStopPatience: 30
+  augment: true
+
+placement:
+  budget: 25
+  topFraction: 0.30
+
+loop:
+  rounds: 3
+
+scribble:
+  backgroundMargin: 3
+  backgroundMaxPixels: 400
+
+noise:
+  severity: 0.0
