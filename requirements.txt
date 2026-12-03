@@ -1,0 +1,15 @@
+# SmartScribble — Python dependencies
+# Install with:  pip install -r requirements.txt
+
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+scikit-image>=0.21
+h5py>=3.9
+nibabel>=5.0
+PyYAML>=6.0
+matplotlib>=3.9          # analyze.py boxplot uses the tick_labels API (added in 3.9)
+medpy>=0.4               # HD95 metric
+
+# The code falls back to Dice-only if medpy is absent, but every reported run
+# used it, so HD95 is only reproducible with medpy installed.
