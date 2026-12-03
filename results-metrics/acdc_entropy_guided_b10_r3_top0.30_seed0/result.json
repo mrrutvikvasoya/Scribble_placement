@@ -1,0 +1,73 @@
+{
+  "dataset": "acdc",
+  "strategy": "entropy_guided",
+  "depth": null,
+  "seed": 0,
+  "budget": 10,
+  "topFraction": 0.3,
+  "rounds": 3,
+  "noiseSeverity": 0.0,
+  "augment": true,
+  "epochs": 100,
+  "maxTrain": null,
+  "maxVal": null,
+  "maxTest": null,
+  "bestValDice": 0.8565081653139242,
+  "testMeanDice": 0.8716885891786356,
+  "boundaryOverlap": {
+    "RV": 0.6035543403964457,
+    "MYO": 0.6976863107394081,
+    "LV": 0.6638938116022886,
+    "overall": 0.6576589012861174
+  },
+  "realizedDepth": {
+    "RV": 0.31627743950648807,
+    "MYO": 0.4990704010977133,
+    "LV": 0.21588252660252402,
+    "overall": 0.345709600971236
+  },
+  "effort": {
+    "background": 611200,
+    "RV": 11740,
+    "MYO": 14243,
+    "LV": 13973,
+    "total": 651156,
+    "foreground": 39956,
+    "imagePixels": 100139008
+  },
+  "labelledFgPixels": 39956,
+  "percentLabelled": 0.650252097564218,
+  "trainSeconds": 12165.1,
+  "summary": {
+    "RV": {
+      "diceMean": 0.8633385850734482,
+      "diceStd": 0.09002206368048482,
+      "hd95Mean": 6.812871356063505,
+      "hd95Std": 4.377047001061304,
+      "hd95EmptyPred": 0,
+      "hd95Scored": 100
+    },
+    "MYO": {
+      "diceMean": 0.8379029139009831,
+      "diceStd": 0.044430233145455265,
+      "hd95Mean": 4.035602986064408,
+      "hd95Std": 2.5521624747196787,
+      "hd95EmptyPred": 0,
+      "hd95Scored": 100
+    },
+    "LV": {
+      "diceMean": 0.9138242685614754,
+      "diceStd": 0.07763684385497382,
+      "hd95Mean": 4.187662026961723,
+      "hd95Std": 3.3641761205197667,
+      "hd95EmptyPred": 0,
+      "hd95Scored": 100
+    },
+    "Mean": {
+      "diceMean": 0.8716885891786356,
+      "diceStd": 0.0537539637556836,
+      "hd95EmptyPred": 0,
+      "hd95Scored": 300
+    }
+  }
+}

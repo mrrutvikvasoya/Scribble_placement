@@ -1,0 +1,30 @@
+dataset: acdc
+dataDir: data/h5
+resultsDir: results
+numClasses: 4
+seed: 0
+model:
+  features:
+  - 64
+  - 128
+  - 256
+  - 512
+  dropout: 0.0
+training:
+  epochs: 100
+  batchSize: 16
+  learningRate: 0.001
+  device: cuda
+  numWorkers: 4
+  earlyStopPatience: 30
+  augment: true
+placement:
+  budget: 25
+  topFraction: 0.3
+loop:
+  rounds: 3
+scribble:
+  backgroundMargin: 3
+  backgroundMaxPixels: 400
+noise:
+  severity: 0.66
